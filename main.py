@@ -45,6 +45,10 @@ def jpeg_dimensions(blob):
 
 def validate(blob):
     """Check the shipped picture against the gate before writing it."""
+    if not blob:
+        raise ValueError("picture file is empty")
+    if blob[:2] != b"\xff\xd8":
+        raise ValueError("picture does not start with a JPEG marker")
     if not blob.endswith(b"\xff\xd9"):
         raise ValueError("picture is truncated: no end-of-image marker")
     if len(blob) > GATE_MAX_BYTES:
